@@ -13,7 +13,8 @@ void CJavaVM::SetJavaVM(JavaVM* vm)
 
 void CJavaVM::AttachCurrentThread(JNIEnv** env, const char* threadName)
 {
-	assert(m_vm != nullptr);
+	//No VM when loaded with dlopen (ex.: libretro core)
+	if(m_vm == nullptr) return;
 
 	JavaVMAttachArgs args = {};
 	args.version = JNI_VERSION_1_6;
@@ -25,7 +26,7 @@ void CJavaVM::AttachCurrentThread(JNIEnv** env, const char* threadName)
 
 void CJavaVM::DetachCurrentThread()
 {
-	assert(m_vm != nullptr);
+	if(m_vm == nullptr) return;
 	m_vm->DetachCurrentThread();
 }
 
